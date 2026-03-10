@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshshop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .carousel-item {
+            transition: opacity 0.1s ease-in-out;
+            /* Super fast transition for 'blinking' */
+        }
+
+        .carousel-fade .carousel-item {
+            opacity: 0;
+            display: block;
+        }
+
+        .carousel-fade .carousel-item.active {
+            opacity: 1;
+            animation: blink-transition 0.4s ease-in-out;
+        }
+
+        @keyframes blink-transition {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            /* Text disappears for the 'blink' */
+            100% {
+                opacity: 1;
+            }
+
+            /* New text appears */
+        }
+
+        a:hover {
+            color: yellowgreen !important;
+        }
+
+        .static-carousel-text {
+            position: absolute;
+            z-index: 10;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: beige;
+            width: 100%;
+        }
+
+        .card-sale {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #85850d;
+            color: beige;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 5px;
+        }
+
+        .mask-icons {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+
+        }
+
+        .product .mask-icons {
+            background: rgba(1, 1, 1, 0.5);
+            top: -100%;
+            opacity: 0;
+            transition: all 0.3s ease-out 0.5s;
+        }
+
+        .product:hover .mask-icons {
+            opacity: 1;
+            top: 0px;
+            transition-delay: 0s;
+            animation: bounceY 0.9s linear;
+        }
+
+        @keyframes bounceY {
+            0% {
+                transform: translateY(-205px);
+            }
+
+            40% {
+                transform: translateY(-100px);
+            }
+
+            65% {
+                transform: translateY(-52px);
+            }
+
+            82% {
+                transform: translateY(-25px);
+            }
+
+            92% {
+                transform: translateY(-12px);
+            }
+
+            55%,
+            75%,
+            87%,
+            97%,
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .footer h3 {
+            border-bottom: 2px solid yellowgreen;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+
+        .footer-nav {
+            list-style: none;
+        }
+
+        .footer-nav li::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 10px;
+            background-color: black;
+            margin-right: 10px;
+            vertical-align: middle;
+            border: 1px solid white;
+        }
+    </style>
+</head>
+
+<body class="container-fluid">
+    <header class="container-fluid bg-dark pt-2 text-light">
+        <div class="row">
+            <div class="col-6 d-flex gap-4">
+                <div class="dropdown">
+                    <button data-bs-toggle="dropdown" class="dropdown-toggle bg-warning">
+                        JPY
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-dark">
+                        <div class="dropdown-item">
+                            <div class="dropdown-item-text">¥ JPY</div>
+                        </div>
+                        <div class="dropdown-item">
+                            <div class="dropdown-item-text">$ USD</div>
+                        </div>
+                        <div class="dropdown-item">
+                            <div class="dropdown-item-text">€ EUR</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    Call US
+                    <a class="text-reset text-decoration-none" href="#">+11 900 800 100</a>
+                </div>
+                <ul class="d-flex list-unstyled gap-2">
+                    <li>
+                        <a class="text-reset text-decoration-none fw-bold" href=""><span
+                                class="bi bi-person-fill"></span>MY
+                            ACCOUNT</a>
+                    </li>
+                    <li>
+                        <a class="text-reset text-decoration-none fw-bold" href=""><span
+                                class="bi bi-geo-alt-fill"></span>OUR
+                            LOCATION</a>
+                    </li>
+                    <li>
+                        <a class="text-reset text-decoration-none fw-bold" href=""><span
+                                class="bi bi-headset"></span>CONTACT
+                            US</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-6 d-flex justify-content-between">
+                <div class="carousel d-flex" data-bs-ride="carousel">
+                    <span class="bi bi-cart-dash"></span>&nbsp;
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            off50%! Shop Now
+                        </div>
+                        <div class="carousel-item">
+                            20% off entire purchase promo code:offT30
+                        </div>
+                        <div class="carousel-item">
+                            50%-80% off on vegetables
+                        </div>
+                        <div class="carousel-item">
+                            off 10%! shop vagetables
+                        </div>
+                        <div class="carousel-item">
+                            off50%! Shop Now
+                        </div>
+                        <div class="carousel-item">
+                            20% off entire purchase promo code:offT30
+                        </div>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button data-bs-toggle="dropdown" class="dropdown-toggle bg-warning">
+                        Register Here
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-dark">
+                        <div class="dropdown-item">
+                            <div class="dropdown-item-text">Register Here</div>
+                        </div>
+                        <div class="dropdown-item">
+                            <div class="dropdown-item-text">Sign In</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div style="position: sticky;">
+            <nav class="navbar navbar-expand-lg">
+                <div class="container">
+                    <div class="navbar-header">
+                        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <a class="navbar-brand" href=""><img src="./src/logo-fs.png" alt=""></a>
+                    </div>
+                    <div class="navbar-collapse collapse" id="menu">
+                        <ul class="navbar-nav">
+                            <li class="nav-item"><a class="nav-link">HOME</a></li>
+                            <li class="nav-item"><a class="nav-link">ABOUT US</a></li>
+                            <li class="nav-item"><a class="nav-link">SHOP</a></li>
+                            <li class="nav-item"><a class="nav-link">GALLERY</a></li>
+                            <li class="nav-item"><a class="nav-link">CONTACT US</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <Ul class="d-flex list-unstyled gap-4">
+                            <li class="nav-item">
+                                <span class="bi bi-search"></span>
+                            </li>
+                            <li class="side-menu*">
+                                <a class="text-reset text-decoration-none" href="">
+                                    <p><span class="bi bi-bag-fill"></span> My Cart <span
+                                            class="position-absolute text-dark translate-middle badge "> 3 </span></p>
+                                </a>
+                            </li>
+                        </Ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <section>
+            <div class="carousel slide carousel-dark" id="banner" data-bs-ride="carousel">
+                <div class="static-carousel-text">
+                    <h1>Welcome To Freshshop</h1>
+                    <p>See how your users experience your website in realtime or view
+                        trends to see any changes in performance over time.</p>
+                    <button class="btn btn-warning">SHOP NEW</button>
+                </div>
+                <div class="carousel-inner" style="height: 750px;">
+                    <div class="carousel-item active" style="opacity: 1 !important;">
+                        <img src="./src/banner-01.jpg" alt="">
+                    </div>
+                    <div class="carousel-item" style="opacity: 1 !important;">
+                        <img src="./src/banner-02.jpg" alt="">
+                    </div>
+                    <div class="carousel-item" style="opacity: 1 !important;">
+                        <img src="./src/banner-03.jpg" alt="">
+                    </div>
+                </div>
+                <button data-bs-slide="prev" data-bs-target="#banner" class="carousel-control-prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button data-bs-slide="next" data-bs-target="#banner" class="carousel-control-next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+                <div class="carousel-indicators">
+                    <button data-bs-slide-to="0" data-bs-target="#banner" class="active"></button>
+                    <button data-bs-slide-to="1" data-bs-target="#banner"></button>
+                    <button data-bs-slide-to="2" data-bs-target="#banner"></button>
+                </div>
+            </div>
+        </section>
+        <section style="padding-top: 70px; padding-bottom: 70px;  margin-bottom: 40px;">
+            <div class="d-flex justify-content-between" style="margin-left: 380px; margin-right: 380px;">
+                <div class="card" style="height: 350px; width: 350px;">
+                    <img class="card-img-top" src="./src/lorem.jpg" alt="">
+                    <div>
+                        <button class="card-title btn btn-warning w-100">Lorem ipsum dolor</button>
+                    </div>
+                </div>
+                <div class="card" style="height: 350px; width: 350px;">
+                    <img class="card-img-top" src="./src/categories_img_02.jpg" alt="">
+                    <div>
+                        <button class="card-title btn btn-warning w-100">Lorem ipsum dolor</button>
+                    </div>
+                </div>
+                <div class="card" style="height: 350px; width: 350px; ">
+                    <img class="card-img-top" src="./src/categories_img_03.jpg" alt="">
+                    <div>
+                        <button class="card-title btn btn-warning w-100">Lorem ipsum dolor</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section style="padding-top: 70px; padding-bottom: 70px; background-color: rgb(241, 241, 241);">
+            <div class="d-flex justify-content-between gap-5" style="margin-left: 380px; margin-right: 380px;">
+                <div class="card">
+                    <img src="./src/add-img-01.jpg" alt="">
+                </div>
+                <div class="card">
+                    <img src="./src/add-img-02.jpg" alt="">
+                </div>
+            </div>
+        </section>
+        <section style="padding-top: 70px; padding-bottom: 70px;">
+            <div class="text-center">
+                <h2>Fruits & Vegetables</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet lacus enim.</p>
+                <div style="margin-bottom: 40px;">
+                    <button class="btn btn-warning">All</button>
+                    <button class="btn btn-warning">Top Featured</button>
+                    <button class="btn btn-warning">Best Seller</button>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between gap-4" style="margin-left: 380px; margin-right: 380px;">
+                <div class="card">
+                    <div class="card-sale">
+                        SALE
+                    </div>
+                    <img class="card-img-top product" src="./src/img-pro-01.jpg" alt="">
+                    <div class="mask-icons">
+                        <ul>
+                            <li><a href=""></a><i class="bi bi-eye-fill"></i></li>
+                            <li><a href=""></a><i class="bi bi-arrow-repeat"></i></li>
+                            <li><a href=""></a><i class="bi bi-suit-heart"></i></li>
+                        </ul>
+                        <a href="">Add To Cart</a>
+                    </div>
+                    <div class="card-header">
+                        <div class="card-title">Lorem ipsum dolor sit amet</div>
+                        <button class="btn btn-warning">$7.79</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-sale">
+                        NEW
+                    </div>
+                    <img class="card-img-top" src="./src/img-pro-02.jpg" alt="">
+                    <div class="card-header">
+                        <div class="card-title">Lorem ipsum dolor sit amet</div>
+                        <button class="btn btn-warning">$9.79</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-sale">
+                        SALE
+                    </div>
+                    <img class="card-img-top" src="./src/img-pro-03.jpg" alt="">
+                    <div class="card-header">
+                        <div class="card-title">Lorem ipsum dolor sit amet</div>
+                        <button class="btn btn-warning">$10.79</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-sale">
+                        SALE
+                    </div>
+                    <img class="card-img-top" src="./src/img-pro-04.jpg" alt="">
+                    <div class="card-header">
+                        <div class="card-title">Lorem ipsum dolor sit amet</div>
+                        <button class="btn btn-warning">$15.79</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section style="padding-top: 70px; padding-bottom: 70px;">
+            <div class="text-center">
+                <h1>latest blog</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet lacus enim.</p>
+            </div>
+            <div class="d-flex justify-content-between gap-4 p-2" style="margin-left: 380px; margin-right: 380px;">
+                <div class="card">
+                    <img src="./src/blog-img.jpg" alt="">
+                    <div class="card-body">
+                        <h3 class="card-title">Fusce in augue non nisi fringilla</h3>
+                        <p>Nulla ut urna egestas, porta libero id, suscipit orci. Quisque in lectus sit amet urna
+                            dignissim feugiat. Mauris molestie egestas pharetra. Ut finibus cursus nunc sed mollis.
+                            Praesent laoreet lacinia elit id lobortis.</p>
+                        <div class="text-center">
+                            <a class="b-1 text-center bg-dark p-2 text-light" href=""><i class="bi bi-heart"></i></a>
+                            <a class="b-1 text-center bg-dark p-2 text-light" href=""><i class="bi bi-eye-fill"></i></a>
+                            <a class="b-1 text-center bg-dark p-2 text-light" href=""><i
+                                    class="bi bi-chat-heart-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="./src/blog-img-01.jpg" alt="">
+                    <div class="card-body">
+                        <h3 class="card-title">Fusce in augue non nisi fringilla</h3>
+                        <p>Nulla ut urna egestas, porta libero id, suscipit orci. Quisque in lectus sit amet urna
+                            dignissim feugiat. Mauris molestie egestas pharetra. Ut finibus cursus nunc sed mollis.
+                            Praesent laoreet lacinia elit id lobortis.</p>
+                        <div class="text-center">
+                            <a class="b-1 text-center bg-dark p-2 text-light" href=""><i class="bi bi-heart"></i></a>
+                            <a class="b-1 text-center bg-dark p-2 text-light" href=""><i class="bi bi-eye-fill"></i></a>
+                            <a class="b-1 text-center bg-dark p-2 text-light" href=""><i
+                                    class="bi bi-chat-heart-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="./src/blog-img-02.jpg" alt="">
+                    <div class="card-body">
+                        <h3 class="card-title">Fusce in augue non nisi fringilla</h3>
+                        <p>Nulla ut urna egestas, porta libero id, suscipit orci. Quisque in lectus sit amet urna
+                            dignissim feugiat. Mauris molestie egestas pharetra. Ut finibus cursus nunc sed mollis.
+                            Praesent laoreet lacinia elit id lobortis.</p>
+                        <div class="text-center">
+                            <a class="b-1 text-center bg-dark p-2 text-light" href=""><i class="bi bi-heart"></i></a>
+                            <a class="b-1 text-center bg-dark p-2 text-light" href=""><i class="bi bi-eye-fill"></i></a>
+                            <a class="b-1 text-center bg-dark p-2 text-light" href=""><i
+                                    class="bi bi-chat-heart-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="carousel slide carousel-dark" id="product" data-bs-ride="carousel">
+                <div class="carousel-inner" style="height: 400px;">
+                    <div class="carousel-item active">
+                        <img src="./src/instagram-img-01.jpg" alt="">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./src/instagram-img-02.jpg" alt="">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./src/instagram-img-03.jpg" alt="">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./src/instagram-img-04.jpg" alt="">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./src/instagram-img-05 (1).jpg" alt="">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./src/instagram-img-05.jpg" alt="">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./src/instagram-img-06.jpg" alt="">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./src/instagram-img-07.jpg" alt="">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./src/instagram-img-08.jpg" alt="">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./src/instagram-img-09.jpg" alt="">
+                    </div>
+                </div>
+        </section>
+        <footer style="padding-top: 70px; padding-bottom: 70px; background-color: black;color: beige;">
+            <div class="footer" style="margin-left: 380px; margin-right: 380px;">
+                <div class="row pb-4" style="border-bottom: 1px solid white;">
+                    <div class="col-4">
+                        <h3>Business Time</h3>
+                        <p>Monday - Friday: 08.00am to 05.00pm</p>
+                        <p>Saturday: 10.00am to 08.00pm</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+                    <div class="col-4">
+                        <h3>Newsletter</h3>
+                        <div class="input-group">
+                            <input class="form-control" type="email" placeholder="Email Address*"><i
+                                class="bi bi-envelope-fill input-group-text"></i>
+                        </div>
+                        <button class="btn btn-warning mt-2">Submit</button>
+                    </div>
+                    <div class="col-4">
+                        <h3>Social Media</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        <ul class="list-unstyled d-flex gap-2">
+                            <li><a class="b-1 text-center bg-dark p-2 text-light" href=""><i
+                                        class="bi bi-facebook"></i></a></li>
+                            <li><a class="b-1 text-center bg-dark p-2 text-light" href=""><i
+                                        class="bi bi-twitter"></i></a></li>
+                            <li><a class="b-1 text-center bg-dark p-2 text-light" href=""><i
+                                        class="bi bi-linkedin"></i></a></li>
+                            <li><a class="b-1 text-center bg-dark p-2 text-light" href=""><i
+                                        class="bi bi-google"></i></a></li>
+                            <li><a class="b-1 text-center bg-dark p-2 text-light" href=""><i class="bi bi-wifi"></i></a>
+                            </li>
+                            <li><a class="b-1 text-center bg-dark p-2 text-light" href=""><i
+                                        class="bi bi-pinterest"></i></a></li>
+                            <li><a class="b-1 text-center bg-dark p-2 text-light" href=""><i
+                                        class="bi bi-whatsapp"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row mt-4 mb-4">
+                    <div class="col-4">
+                        <h3>About Freshshop</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                            labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                            laboris nisi ut aliquip ex ea commodo consequat.</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                            labore et dolore magna aliqua.</p>
+                    </div>
+                    <div class="col-4">
+                        <h3>Information</h3>
+                        <ul class="footer-nav">
+                            <li><a class="text-reset text-decoration-none" href="">About us</a></li>
+                            <li><a class="text-reset text-decoration-none" href="">Customer service</a></li>
+                            <li><a class="text-reset text-decoration-none" href="">Our sitemap</a></li>
+                            <li><a class="text-reset text-decoration-none" href="">Terms & conditions</a></li>
+                            <li><a class="text-reset text-decoration-none" href="">privacy policy</a></li>
+                            <li><a class="text-reset text-decoration-none" href="">delivery information</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-4">
+                        <h3>Contact Us</h3>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-geo-alt-fill"></i> Address: Michael I. Days 3756
+                                Preston Street Wichita,
+                                KS 67213</li>
+                            <li><i class="bi bi-telephone-fill"></i> Phone: +1-888 705 770</li>
+                            <li><i class="bi bi-envelope-fill"></i> Email: contactinfo@gmail.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <div class="p-2 bg-dark position-relative text-center text-light">
+            <p class="footer-company">
+                All Rights Reserved. © 2026
+                <a class="text-reset text-decoration-none" href=""> ThewayShop</a> Design By :
+                <a class="text-reset text-decoration-none" href="">Bani</a>
+            </p>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
